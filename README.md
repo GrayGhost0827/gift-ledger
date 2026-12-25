@@ -6,7 +6,7 @@
 
 ![人情簿首页：年度人情账、近期提醒与待回礼](screenshots/01-home.png)
 
-`Android 8.0+` · `离线可用` · `不申请任何权限` · `零第三方依赖` · `APK 约 91 KB` · `v1.0`
+`Android 8.0+` · `离线可用` · `不申请任何权限` · `零第三方依赖` · `APK 约 95 KB` · `v1.0`
 
 ---
 
@@ -52,7 +52,9 @@
 
 ### 下载安装
 
-- 下载 [`releases/人情簿-v1.0.apk`](releases/人情簿-v1.0.apk)（90,596 字节，约 91 KB，Android 8.0+）。
+- 下载 [`releases/GiftLedger-v1.0.apk`](releases/GiftLedger-v1.0.apk)（94,692 字节，约 95 KB，Android 8.0+）。
+- 发布签名：release 证书 `CN=GrayGhost Portfolio`（RSA 4096，SHA-256 `0805ae3e75bdb62452253a5537e5527425fed13a42b0b770a80ba95f996e863c`）；校验方式与证书详情见 [`docs/测试报告.md`](docs/测试报告.md)。
+- 镜像：[AtomGit · GrayGhost/gift-ledger](https://atomgit.com/GrayGhost/gift-ledger)（GitHub 为主仓库，内容同步更新）。
 - 文件管理器点开安装；首次需允许「安装未知应用」。新版本直接覆盖安装，数据保留；**卸载会清空本地数据**，请先在「设置 → 导出备份（JSON）」保存。
 - 完整使用说明见 [`docs/使用说明.md`](docs/使用说明.md)。
 - 本仓库是作品集项目：包含可安装 APK、真机截图与技术文档，**不包含完整源码**；关键实现以代码片段形式放在 [`docs/技术实现.md`](docs/技术实现.md)。
@@ -68,7 +70,7 @@
 | 决策 | 选择 | 理由 |
 | --- | --- | --- |
 | 语言 / UI | 纯 Java（source/target 8）+ 原生 View，无 XML layout | 零依赖、包体小、行为可控；适配横屏平板与竖屏手机 |
-| 依赖 | 零第三方库，APK 约 91 KB | 没有 SDK、广告、统计；离线可用 |
+| 依赖 | 零第三方库，APK 约 95 KB | 没有 SDK、广告、统计；离线可用 |
 | 存储 | 本机 JSON（`files/giftledger.json`），原子写 + `.bak` 回退 | 无需数据库；单文件便于备份与整体校验 |
 | 权限 | 不申请任何权限（无 INTERNET / 存储 / 通知） | 数据不出本机；导出走 SAF（系统文件选择器） |
 | 构建 | aapt2 → javac → d8 → apksigner（脚本可复现） | 不依赖 Gradle，构建结果可核对 |
@@ -157,7 +159,7 @@ MainActivity（唯一 Activity：4 个 tab + 弹层；原生 View 代码拼装�
 ### 测试
 
 - JVM 单元测试 **34 个用例全部通过**（`34 passed, 0 failed`）：中位数、取整、回礼建议全部分支、编辑排除自身、往来统计、待回礼 top3、生日（跨年/2-29/边界）、年度汇总、筛选排序、演示数据、金额边界、xlsx 结构与行合计、可复制文案。详见 [`docs/测试报告.md`](docs/测试报告.md)。
-- 构建验证：`com.dsh.giftledger`，versionCode 1 / versionName 1.0，minSdk 26 / targetSdk 34，APK 90,596 字节，v2/v3 签名通过，`aapt2 dump permissions` 无任何权限。
+- 构建验证：`com.dsh.giftledger`，versionCode 1 / versionName 1.0，minSdk 26 / targetSdk 34，APK 94,692 字节，v2/v3 签名通过，`aapt2 dump permissions` 无任何权限。
 - XLSX 校验：测试写出 `build/test-export.xlsx`，`openpyxl` 打开为 3 个 sheet（15 / 9 / 4 行），冻结 `A2`，金额为数值。
 - 真机验证：Yan's Pad（2880×1800）安装并运行，5 张截图即来自真机；首页、亲友、表姐详情、记一笔（回礼参考 ¥1,100）、记录页均正常渲染。
 
@@ -196,7 +198,7 @@ portfolio/repos/gift-ledger/
     src/com/dsh/kit/...             # 共享工具箱（Ui / Sheet / JsonFile / Saf / Xlsx / Dates / Money）
   test/TestMain.java                # 34 个 JVM 用例（不公开）
   docs/                             # 使用说明 / 技术实现 / 开发日志 / 测试报告
-  releases/人情簿-v1.0.apk           # 可安装包；screenshots/ 为 5 张真机截图
+  releases/GiftLedger-v1.0.apk           # 可安装包；screenshots/ 为 5 张真机截图
 ```
 
 仓库公开白名单：`README.md`、`LICENSE`、`releases/`、`screenshots/`、`docs/`；`app/`、`test/`、`build/`、`app.properties`、`screenshot-plan.md` 留在本地。
